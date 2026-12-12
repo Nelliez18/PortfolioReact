@@ -11,11 +11,6 @@ Aplicação web responsiva (SPA) desenvolvida em React e TypeScript para apresen
 ### Versão Desktop
 ![Preview Desktop](./docs/desktop.png)
 
-### Versão Mobile
-![Preview Mobile](./docs/mobile.png)
-
----
-
 ## Tecnologias Utilizadas
 
 * **React 19 & TypeScript** – Construção de interfaces componentizadas e tipagem estática.
