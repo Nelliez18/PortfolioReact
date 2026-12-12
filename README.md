@@ -1,9 +1,20 @@
-# Portfólio React
+# Portfólio React – Entrega Parcial do Projeto Final
 
-Aplicação web responsiva (SPA) desenvolvida em React e TypeScript para apresentar minha trajetória na Engenharia da Computação, habilidades técnicas e projetos desenvolvidos, integrando consumo dinâmico de repositórios via API pública do GitHub e alternância de tema claro/escuro.
+Aplicação SPA desenvolvida com **React**, **TypeScript**, **Vite**, **React Router DOM**, **Context API** (`ThemeContext` com persistência no `localStorage`) e **Tailwind CSS**, conectada à API pública do GitHub.
 
-🔗 **Acesse o projeto online:** [Clique aqui para acessar o Deploy](https://SEU-LINK-DA-VERCEL-OU-NETLIFY.app)
+## Escopo e Estrutura de Pastas (Parte 1)
 
+* `src/components/`: Componentes visuais reutilizáveis (`Button`, `Card`, `Nav`, `Footer`, `Layout`).
+* `src/pages/`: Páginas conectadas ao roteador (`Home`, `Projects`, `ProjectDetail`, `Skills`).
+* `src/services/`: Camada de comunicação com APIs externas (`api.ts`).
+* `src/contexts/`: Gerenciamento de estado global com Context API (`ThemeContext.tsx`).
+* `src/hooks/`: Hooks customizados para consumo de contexto e dados (`useTheme.ts`, `useGitHubRepositories.ts`).
+
+## Como executar
+
+1. Clone o repositório
+2. Instale as dependências: `npm install`
+3. Inicie o servidor: `npm run dev`
 ---
 
 ## Prévia da Aplicação (Screenshots)
@@ -51,33 +62,13 @@ Aplicação web responsiva (SPA) desenvolvida em React e TypeScript para apresen
 
 ---
 
-## Como Executar Localmente
+## Reflexão – Separação de Responsabilidades no React (Parte 4)
 
-1. **Clone o repositório:**
-   ```bash
-   git clone https://github.com
-   ```
-2. **Acesse a pasta do projeto:**
-   ```bash
-   cd SEU-REPOSITORIO
-   ```
-3. **Instale as dependências:**
-   ```bash
-   npm install
-   ```
-4. **Inicie o servidor de desenvolvimento:**
-   ```bash
-   npm run dev
-   ```
+### Qual a importância de separar as páginas (`pages`) dos componentes reutilizáveis (`components`) e da lógica de API (`services`) em um projeto React que está crescendo?
 
----
+Separar a aplicação em camadas bem definidas aplica o princípio da **Separação de Responsabilidades (SoC)** e traz ganhos essenciais conforme o sistema cresce:
 
-## Reflexão – Impacto de Projetos Publicados e Documentados (Parte 4)
+1. **Manutenibilidade e localização rápida de bugs:** Quando cada pasta tem um papel claro, fica imediato saber onde alterar um layout de tela (`pages`), um botão (`components`) ou uma requisição HTTP (`services`), sem precisar vasculhar arquivos gigantes.
+2. **Reutilização real de código:** Componentes visuais como `Button` e `Card` ficam desacoplados das regras de negócio, podendo ser reaproveitados em qualquer página sem duplicação. Da mesma forma, funções em `services/` podem ser chamadas por múltiplas telas.
+3. **Escalabilidade e trabalho em equipe:** Diferentes desenvolvedores conseguem trabalhar simultaneamente na interface, nas rotas e na integração com o back-end sem gerar conflitos constantes nos mesmos arquivos, além de facilitar testes unitários isolados.
 
-### Qual o impacto de ter um projeto documentado e publicado no seu portfólio como desenvolvedor?
-
-Ter um projeto publicado online (deploy funcional) e bem documentado transforma o código de um simples exercício local em um **produto real e verificável**. Para quem avalia seu trabalho — sejam recrutadores, clientes ou outros desenvolvedores —, o link de produção comprova que você domina todo o ciclo de desenvolvimento: desde a escrita do código e integração com APIs até o build, configuração de rotas em servidor e entrega final sem erros.
-
-### Por que o `README` é a primeira coisa que um recrutador lê?
-
-O `README.md` funciona como a **vitrine e o cartão de visitas** de um repositório. Recrutadores e tech leads analisam dezenas de perfis diariamente e raramente têm tempo de clonar e instalar cada projeto manualmente logo no primeiro contato. Um `README` claro, com descrição objetiva, prints da interface (Desktop e Mobile), lista de tecnologias e o link direto para testar a aplicação online permite que o avaliador entenda o valor técnico do projeto em poucos segundos, demonstrando organização, comunicação clara e profissionalismo.
